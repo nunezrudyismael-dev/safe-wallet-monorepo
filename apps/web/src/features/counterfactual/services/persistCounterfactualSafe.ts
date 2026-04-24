@@ -55,7 +55,7 @@ export const persistCounterfactualSafe = async ({
         }),
       )
       if ('error' in userResult) {
-        return { ok: false, error: new Error('Failed to save Safe Account to backend') }
+        return { ok: false, error: toPersistError(userResult.error) }
       }
 
       if (spaceId) {
@@ -77,4 +77,19 @@ export const persistCounterfactualSafe = async ({
   replayCounterfactualSafeDeployment(chainId, safeAddress, props, name, dispatch, payMethod)
 
   return { ok: true }
+}
+
+const CONFLICT_MESSAGE =
+  'A counterfactual Safe with these parameters already exists on this chain. Please contact support if this is unexpected.'
+
+function toPersistError(error: unknown): Error {
+  if (
+    typeof error === 'object' &&
+    error !== null &&
+    'status' in error &&
+    (error as { status?: unknown }).status === 409
+  ) {
+    return new Error(CONFLICT_MESSAGE)
+  }
+  return new Error('Failed to save Safe Account to backend')
 }

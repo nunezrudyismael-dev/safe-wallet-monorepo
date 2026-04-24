@@ -122,6 +122,25 @@ describe('persistCounterfactualSafe', () => {
     if (!result.ok) expect(result.error.message).toMatch(/backend/i)
   })
 
+  it('returns a user-facing conflict message when the backend responds 409 (params mismatch)', async () => {
+    const dispatch = jest.fn((action) => {
+      if (action.type === 'user-create-thunk') return { error: { status: 409 } }
+      return action
+    }) as unknown as AppDispatch
+
+    const result = await persistCounterfactualSafe({
+      ...baseArgs,
+      spaceId: null,
+      isUserAuthenticated: true,
+      dispatch,
+    })
+
+    expect(result.ok).toBe(false)
+    if (!result.ok) {
+      expect(result.error.message).toMatch(/already exists/i)
+    }
+  })
+
   it('returns ok=false and skips Redux add when space-endpoint POST fails', async () => {
     const dispatch = jest.fn((action) => {
       if (action.type === 'space-create-thunk') return { error: { status: 500 } }
