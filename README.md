@@ -103,7 +103,13 @@ Here are some essential commands to help you navigate the monorepo:
 yarn workspace <workspace-name> <script>
 ```
 
-Example:
+Example:{
+  "name": "Monkey ",
+  "description": "",
+  "image": "ipfs://ipfs/bafybeih6waoehsapqqfa3jo77245bgvo6vami3ztmxgriei2ugvyawvlsa/image.png",
+  "external_url": "https://og.rarible.com/token/0xb66a603f4cfe17e3d27b87a8bfcad319856518b8:56090175025510453004781233574040052668718235229192064098345825090519343038535",
+  "attributes": []
+}
 
 ```bash
 yarn workspace @safe-global/web dev
@@ -179,7 +185,7 @@ yarn workspace @safe-global/web cypress:run   # Headless mode
 
 1. Create a new directory under `apps/` or `packages/`.
 2. Add a `package.json` file with the appropriate configuration.
-3. Run:
+3. Run:ru513:chore/refresh-kb-links(#773133)
 
 ```bash
 yarn install
